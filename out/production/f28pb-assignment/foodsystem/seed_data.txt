@@ -3,4 +3,4 @@ Fried Rice, Wok-tossed rice with mixed vegetables and egg, Starch, 4.00, 20
 Roast Chicken, Quarter chicken slow-roasted with herbs, Meat, 6.50, 15
 Steamed Broccoli, Fresh broccoli tossed in light garlic sauce, Vegetable, 2.50, 30
 Beef Stew, Slow-cooked beef cubes with carrots and potatoes, Meat, 7.00, 10
-Chicken Chop, Cooked chiken chopped served with fries, Meat, 9.00, 10
+Chicken Chop, Cooked chicken chopped served with fries, Meat, 9.00, 10

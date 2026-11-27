@@ -1,4 +1,4 @@
-package foodsystem;
+package foodsystem.src.main;
 
 public class FoodNode {
     public String name;
