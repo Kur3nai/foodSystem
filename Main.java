@@ -12,7 +12,6 @@ public class Main {
     public static void main(String[] args) {
         loadSeedData("seed_data.txt");
 
-        //Write your code here
         scanner.close();
     }
 
