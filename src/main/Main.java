@@ -8,6 +8,7 @@ class ExitException extends RuntimeException {}
 
 public class Main {
     private static MenuLinkedList menu = new MenuLinkedList();
+    private static CartLinkedList cart = new CartLinkedList();
     private static int orderIdCounter = 1;
     private static Scanner scanner = new Scanner(System.in);
     private static String adminPassword = "admin123";
@@ -67,7 +68,7 @@ public class Main {
                     System.out.printf("%s. %s - %.2f - %d: %.2f\n", i, item.name, item.price, item.quantity, item.subtotal());
                     i++;
                 }
-                boolean confirmed = readYesNo(String.format("Your Current Total is RM%.2f. Confirm Order (Y/N): ", cartTotal(cart)));
+                boolean confirmed = readYesNo(String.format("Your Current Total is RM%.2f. Confirm Order (Y/N): ", cartcartTotal(cart)));
                 if (confirmed){
                     running = false;
                     System.out.printf("Your order has been received, kindly proceed to the counter and present your order ID:[ %d ] for payment, have a good day.\n\n", orderIdCounter);
@@ -77,7 +78,7 @@ public class Main {
             } else {
                 int quantity = verifyInput("How many servings of " + option + " would you like: ");
                 if(menu.findFood(option) != null){
-                    addToCart(cart, menu.findFood(option), quantity);
+                    cart.addToCart(menu.findFood(option), quantity);
                     menu.adjustServings(option, quantity);
                 } else {
                     System.out.println("Food Item not Found!\n\n");
@@ -132,7 +133,7 @@ public class Main {
         System.out.println("==============================================");
         menu.displayMenu();
         System.out.println("==============================================");
-        System.out.println("Cart Total: " + cartTotal(cart));
+        System.out.println("Cart Total: " + cart);
     }
 
 
@@ -202,24 +203,5 @@ public class Main {
         } catch (ExitException e){
             System.out.println("Cancelled.");
         }
-    }
-
-    //Customer Function
-    static double cartTotal(ArrayList<CartItem> cart){
-        double total = 0;
-        for(CartItem item : cart){
-            total += item.price * item.quantity;
-        }
-        return total;
-    }
-
-    static void addToCart(ArrayList<CartItem> cart, FoodNode food, int quantity){
-        for (CartItem item : cart){
-            if (item.name.equalsIgnoreCase(food.name)){
-                item.quantity += quantity;
-                return;
-            }
-        }
-        cart.add(new CartItem(food.name, food.price, quantity));
     }
 }
