@@ -93,6 +93,16 @@ public class MenuLinkedList {
         System.out.println("Servings updated.");
     }
 
+    /**
+     * This function helps with checking if the
+     * servings are enough based on the parameters given.
+     * This function also prevents the user to input a
+     * negative number in which it will break the system.
+     * A message will be printed out based on what condition is met.
+     * @param name
+     * @param change
+     * @return boolean
+     */
     public boolean adjustServings(String name, int change) {
         if(change <= 0){
             System.out.println("\nOrder Quantity must be greater than 0");
@@ -113,6 +123,14 @@ public class MenuLinkedList {
         target.servings = updated;
         return true;
     }
+
+    /**
+     * This Checks if the category the user is searching for
+     * exist in the Linked list, if it does not detect
+     * that the category is in the list, it will return false,
+     * otherwise it will return true
+     * @return boolean
+     */
 
     public boolean categoryExist(String category){
         if (category == null) return false;

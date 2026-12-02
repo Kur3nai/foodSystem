@@ -5,11 +5,17 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 class ExitException extends RuntimeException {}
 
+    /**
+     * Console-based cafeteria ordering system.
+     * Customers build a cart and check out; admins manage the menu.
+     */
+
 public class Main {
+    //Initiate setup and create a global var
     private static MenuLinkedList menu = new MenuLinkedList();
     private static int orderIdCounter = 1;
     private static Scanner scanner = new Scanner(System.in);
-    private static String adminPassword = "admin123";
+    private static String adminPassword = "admin123"; //Hard coded password for admin login
     private static String categoryFilter = null;
 
     // To navigate the system, a menu will be displayed and the user will be given options
@@ -33,6 +39,12 @@ public class Main {
         scanner.close();
     }
 
+    /**
+     * In the admin, the user will be able to do one of 3 functions:
+     * 1. Adding a new food
+     * 2. Remove a food
+     * 3. Restock a specific food
+     */
     private static void adminMode() {
         String password = readString("Enter Admin Password: ");
         boolean status = false;
@@ -52,6 +64,14 @@ public class Main {
             System.out.println("Incorrect Password.");
         }
     }
+
+    /**
+     * As for the customer, the user will be presented with the menu upon entering.
+     * A cart linked list will be created in which all of the ordered food is stored in
+     * If the user exits the menu without going throught the checkout it will append back the item the user has ordered
+     * back into the menulinkedlist.
+     * The user is also given the option to filter out the category of food by providing a word.
+     */
 
     private static void customerMode() {
         CartLinkedList cart = new CartLinkedList();
@@ -124,7 +144,9 @@ public class Main {
         }
     }
 
-    //Menu Layouts
+    /**
+     *  The functions below are just the menu layout, this makes the system more readable and less clustered
+     */
     static void main_menu(){
         System.out.println();
         System.out.println("Welcome to the Cafeteria!");
@@ -158,8 +180,12 @@ public class Main {
         System.out.println("Cart Total: " + cart.cartTotal());
     }
 
-
-    //Input helpers useful for validating input and making sure that the system dont crash
+    /**
+     * Reads a whole number or double from the console, re-prompting until the input is valid.
+     * @param prompt the message to display before reading, or null to show none
+     * @return the integer or double entered by the user
+     * @throws ExitException if the user types "exit"
+     */
     private static int readInt(String prompt){
         while(true){
             if (prompt != null) System.out.println(prompt);
@@ -190,6 +216,7 @@ public class Main {
         }
     }
 
+    //Same functionality as the above, but this is mainly used to read string
     private static String readString(String prompt){
         while(true){
             System.out.println(prompt);
@@ -201,7 +228,7 @@ public class Main {
             System.out.println("Input cannot be empty.");
         }
     }
-
+    // This is mainly used to read y or n
     private static boolean readYesNo (String prompt){
         while (true){
             String answer = readString(prompt);
@@ -211,6 +238,8 @@ public class Main {
         }
     }
 
+//    Both of the function below read an integer or double and make sure that the
+//    input typed is not a negative number
     private static int readPositiveNumber (String prompt){
         while(true){
             int value = readInt(prompt);
@@ -227,7 +256,10 @@ public class Main {
         }
     }
 
-    //Admin Functions
+    /**
+     * The function addNewFood(), removeFood(), and restockFood() are for admin
+     * these function helps the user in performing what the user requires
+     */
     static void addNewFood(){
         try {
             String name = readString("Enter Food Name (Type exit to exit): ");
@@ -279,7 +311,12 @@ public class Main {
         }
     }
 
-    //Additional functions for cart and returning item if the user decides to not follow through with the order
+        /**
+         * Additional functions for cart and returning item if the user decides to not follow through with the order
+         * returnCartToMenu append back the items that the user has ordered back to the menuLinkedList
+         * confirmCancelOrder calls the function returnCartToMenu
+         * and guide the user if they wish to cancel the order or not
+         */
     public static void returnCartToMenu(CartLinkedList cart){
         for(CartItem item = cart.getHead(); item != null; item = item.next){
             FoodNode food = menu.findFood(item.name);
