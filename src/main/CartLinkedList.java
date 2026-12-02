@@ -13,7 +13,7 @@ public class CartLinkedList {
             current = current.next;
         }
 
-        CartItem newItem = new CartItem(food.name, food.price, quantity);
+        CartItem newItem = new CartItem(food.name, food.description, food.category, food.price, quantity);
         if(head == null){
             head = newItem;
             return;

@@ -8,6 +8,10 @@ public class MenuLinkedList {
     }
 
     public void addFood(String name, String description, String category, double price, int servings) {
+        if (findFood(name) != null){
+            System.out.printf("[%s] already exists in the Menu. Please use Restock instead.\n", name);
+            return;
+        }
         if(head == null){
             head = new FoodNode(name, description, category, price, servings);
             return;
@@ -22,6 +26,7 @@ public class MenuLinkedList {
     public void displayMenu() {
         if (head == null){
             System.out.println("Menu is Currently Empty.");
+            return;
         }
         FoodNode current = head;
         System.out.println("Today's Menu:");
@@ -33,14 +38,17 @@ public class MenuLinkedList {
 
     public void displayMenuByCategory(String category) {
         FoodNode current = head;
+        boolean found = false;
         while(current != null){
-            if(current.category.equals(category)){
-                System.out.println();
+            if(current.category.equalsIgnoreCase(category)){
                 System.out.printf("-[%s]%s - %s | RM%.2f | %d left\n", current.category, current.name, current.description, current.price, current.servings);
+                found = true;
             }
             current = current.next;
         }
-        System.out.println();
+        if(!found){
+            System.out.printf("\nNo items found in category [%s]", category);
+        }
     }
 
     public FoodNode findFood(String name) {
@@ -72,6 +80,10 @@ public class MenuLinkedList {
     }
 
     public void restockFood(String name, int restockAmount) {
+        if (restockAmount <= 0){
+            System.out.println("Restock amount must be greater than 0.");
+            return;
+        }
         FoodNode target = findFood(name);
         if(target == null){
             System.out.printf("\n[%s] not found in the Menu.", name);
@@ -82,6 +94,10 @@ public class MenuLinkedList {
     }
 
     public boolean adjustServings(String name, int change) {
+        if(change <= 0){
+            System.out.println("\nOrder Quantity must be greater than 0");
+            return false;
+        }
         FoodNode target = findFood(name);
         if(target == null){
             System.out.printf("\n[%s] not found in the Menu.", name);
@@ -92,10 +108,21 @@ public class MenuLinkedList {
             System.out.printf("\nNot enough servings left. Only %d servings available.\n", target.servings);
             return false;
         } else if (updated == 0){
-
             deleteFood(name);
         }
         target.servings = updated;
+        return true;
+    }
+
+    public boolean categoryExist(String category){
+        if (category == null) return false;
+        FoodNode current = head;
+        while (current != null){
+            if (current.category.equalsIgnoreCase(category.trim())){
+                return true;
+            }
+            current = current.next;
+        }
         return false;
     }
 }
